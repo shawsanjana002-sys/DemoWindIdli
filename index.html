@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WindIdli | Steaming Hot Idlis by Drone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #05060f;
+      --surface: #0a0b1e;
+      --surface-soft: rgba(255,255,255,.04);
+      --text: #f3f4f6;
+      --muted: #99a3b7;
+      --accent: #ff7a00;
+      --accent-2: #ff3c00;
+      --green: #10b981;
+      --green-2: #059669;
+      --glow: rgba(255,122,0,.16);
+      --shadow: 0 30px 80px rgba(0,0,0,.35);
+      --radius: 32px;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top, rgba(255,255,255,.05), transparent 30%), linear-gradient(180deg, #05060f 0%, #02040d 100%);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(16,185,129,.12), 0 8%, transparent 20%),
+                  radial-gradient(circle at 80% 10%, rgba(255,122,0,.12), 0 8%, transparent 18%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 20px;
+      margin: 0 auto;
+      width: min(1120px, calc(100% - 32px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      border-radius: 999px;
+      background: rgba(10,11,30,.75);
+      border: 1px solid rgba(255,255,255,.07);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 32px 80px rgba(0,0,0,.25);
+      transition: transform .35s ease, padding .35s ease, top .35s ease;
+      z-index: 10;
+    }
+
+    .navbar.shrink {
+      padding: 12px 24px;
+      top: 10px;
+      transform: translateY(-4px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand svg {
+      width: 40px;
+      height: 40px;
+      filter: drop-shadow(0 0 16px rgba(255,122,0,.25));
+    }
+
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+      text-decoration: none;
+      position: relative;
+      transition: color .25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width .3s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .hero {
+      position: relative;
+      padding: 140px 24px 80px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      color: var(--green);
+      font-size: .9rem;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--green), var(--green-2));
+      box-shadow: 0 0 18px rgba(16,185,129,.5);
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 5vw, 5.2rem);
+      line-height: 0.94;
+      letter-spacing: -.04em;
+      margin: 0;
+      max-width: 720px;
+    }
+
+    .hero-subtitle {
+      margin: 28px 0 0;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .hero-actions a,
+    .hero-actions button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 28px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+      text-decoration: none;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(255,122,0,.35);
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 54px rgba(255,122,0,.45);
+    }
+
+    .secondary-btn {
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 18px 40px rgba(0,0,0,.22);
+    }
+
+    .secondary-btn:hover {
+      background: rgba(255,255,255,.08);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 520px;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      border-radius: 40px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 20%, rgba(255,122,0,.12), transparent 24%),
+                  radial-gradient(circle at 32% 80%, rgba(16,185,129,.1), transparent 22%);
+      pointer-events: none;
+    }
+
+    .drone-illustration {
+      position: relative;
+      width: min(100%, 520px);
+      height: auto;
+      z-index: 1;
+    }
+
+    .drone-card {
+      position: absolute;
+      inset: 16px;
+      border-radius: 32px;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(20px);
+    }
+
+    .drone-art {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .drone-art svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-visual .halo {
+      position: absolute;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 16px;
+      background: radial-gradient(circle, rgba(255,122,0,.22), transparent 65%);
+      border-radius: 999px;
+      filter: blur(1px);
+    }
+
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-headline {
+      text-align: center;
+      margin: 0 auto 44px;
+      max-width: 760px;
+    }
+
+    .section-headline h2 {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      letter-spacing: -.03em;
+      line-height: 1.05;
+    }
+
+    .section-headline p {
+      margin: 18px auto 0;
+
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1.02rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card,
+    .pricing-card,
+    .simulator-card {
+      position: relative;
+      overflow: hidden;
+      padding: 32px;
+      border-radius: 32px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 24px 60px rgba(0,0,0,.22);
+      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    }
+
+    .feature-card:hover,
+    .pricing-card:hover,
+    .simulator-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(255,255,255,.16);
+      box-shadow: 0 34px 90px rgba(0,0,0,.32);
+    }
+
+    .feature-card::before,
+    .pricing-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,122,0,.08), rgba(16,185,129,.08));
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+
+    .feature-card:hover::before,
+    .pricing-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: rgba(255,255,255,.08);
+      box-shadow: inset 0 0 25px rgba(255,255,255,.08);
+    }
+
+    .feature-icon svg {
+      width: 28px;
+      height: 28px;
+      fill: transparent;
+      stroke: url(#gradientAccent);
+      stroke-width: 1.8;
+    }
+
+    .feature-title {
+      margin: 0 0 14px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: -.02em;
+    }
+
+    .feature-copy {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .simulator-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .simulator-card {
+      overflow: visible;
+    }
+
+    .simulator-panel {
+      display: grid;
+      gap: 24px;
+    }
+
+    .simulator-panel h3 {
+      margin: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+    }
+
+    .simulator-option {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 22px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      align-items: center;
+    }
+
+    .option-label {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .option-value {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .slider-group {
+      display: grid;
+      gap: 12px;
+    }
+
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .95rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    input[type='range'] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .dispatch-panel {
+      border-radius: 28px;
+      padding: 28px;
+      background: radial-gradient(circle at top, rgba(16,185,129,.08), transparent 26%), rgba(5,6,15,.82);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .dispatch-panel p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .dispatch-panel button {
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      padding: 18px;
+      font-size: 1rem;
+      box-shadow: 0 20px 48px rgba(255,122,0,.28);
+    }
+
+    .dispatch-panel button:hover {
+      transform: translateY(-2px);
+    }
+
+    .monitor {
+      position: relative;
+      min-height: 380px;
+      border-radius: 32px;
+      background: linear-gradient(180deg, rgba(9,12,26,.96), rgba(5,6,15,.9));
+      border: 1px solid rgba(16,185,129,.16);
+      overflow: hidden;
+      box-shadow: inset 0 0 40px rgba(16,185,129,.08);
+    }
+
+    .monitor::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 20%, rgba(16,185,129,.18), transparent 24%);
+      pointer-events: none;
+    }
+
+    .monitor-screen {
+      position: absolute;
+      inset: 28px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 30% 20%, rgba(255,122,0,.08), transparent 22%), linear-gradient(180deg, rgba(8,11,22,.75), rgba(7,9,18,.98));
+      overflow: hidden;
+    }
+
+    .radar-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.05) 1px, transparent 1px), radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 60px 60px, 240px 240px;
+      opacity: .55;
+    }
+
+    .birdseye {
+      position: absolute;
+      inset: 16px;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .birdseye svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .log-panel {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      padding: 16px 18px;
+      border-radius: 22px;
+      background: rgba(3,5,13,.85);
+      border: 1px solid rgba(16,185,129,.14);
+      color: #a4b1c3;
+      font-size: .92rem;
+      line-height: 1.6;
+      max-height: 108px;
+      overflow-y: auto;
+    }
+
+    .log-entry + .log-entry {
+      margin-top: 10px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .pricing-card {
+      padding: 36px;
+    }
+
+    .plan-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: .92rem;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      color: var(--green);
+    }
+
+    .plan-title {
+      margin: 0 0 18px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.9rem;
+    }
+
+    .plan-price {
+      margin: 0;
+      font-size: 3rem;
+      line-height: 1;
+      letter-spacing: -.03em;
+    }
+
+    .plan-copy {
+      margin: 22px 0 24px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .plan-benefits {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+      color: var(--muted);
+      font-size: .99rem;
+    }
+
+    .plan-benefits li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .plan-benefits li::before {
+      content: '•';
+      color: var(--accent);
+      font-size: 1.2rem;
+      line-height: 0;
+    }
+
+    .pricing-card button {
+      width: 100%;
+      padding: 18px;
+      font-size: 1rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+      box-shadow: 0 20px 48px rgba(255,122,0,.28);
+    }
+
+    .pricing-card button:hover {
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      margin: 0 auto;
+      max-width: 1120px;
+      padding: 56px 24px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .25s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .social-buttons {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-button {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    .social-button:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.1);
+    }
+
+    .fab {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 24px 52px rgba(255,122,0,.34);
+      cursor: pointer;
+      animation: float 2.8s ease-in-out infinite;
+      z-index: 20;
+    }
+
+    .fab::after {
+      content: '';
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      border-radius: 50%;
+      background: rgba(255,122,0,.18);
+      animation: pulse 2.8s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    .fab svg {
+      width: 24px;
+      height: 24px;
+      color: #fff;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.02); }
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: .22; }
+      50% { transform: scale(1.35); opacity: 0; }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .9s ease, transform .9s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; padding-top: 120px; }
+      .hero-visual { min-height: 460px; }
+      .features-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .simulator-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .navbar { width: calc(100% - 20px); top: 12px; }
+      .hero { padding-top: 100px; gap: 28px; }
+      .hero-visual { padding: 22px; }
+      .feature-card, .pricing-card, .simulator-card { padding: 26px; }
+      .footer { padding-bottom: 24px; }
+      .fab { right: 18px; bottom: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="navbar" id="navbar">
+      <a href="#top" class="brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff7a00" />
+              <stop offset="100%" stop-color="#ff3c00" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="none" stroke="url(#brandGrad)" stroke-width="4" opacity=".9" />
+          <path d="M21 37c0-8 10-14 10-14s10 6 10 14" fill="none" stroke="url(#brandGrad)" stroke-width="4" stroke-linecap="round" />
+          <path d="M22 40h20" fill="none" stroke="#f3f4f6" stroke-width="4" stroke-linecap="round" />
+          <path d="M24 26l-6 10" fill="none" stroke="#f3f4f6" stroke-width="4" stroke-linecap="round" />
+          <path d="M40 26l6 10" fill="none" stroke="#f3f4f6" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <span class="brand-title">WindIdli</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section" id="top">
+        <div class="hero-copy fade-in">
+          <div class="eyebrow">Autonomous Flavor Pods</div>
+          <h1 class="hero-title">Steaming Hot Idlis. Dispatched by Drones. Delivered to Your Balcony in 60 Seconds.</h1>
+          <p class="hero-subtitle">Cloud-like soft idlis baked inside autonomous hovering steam pods and flown directly to your window. WindIdli brings premium South Indian cuisine to your home with zero fuss and maximum spice.</p>
+          <div class="hero-actions">
+            <a href="#simulator" class="primary-btn">Launch Delivery</a>
+            <button class="secondary-btn" onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' })">View Plans</button>
+          </div>
+        </div>
+
+        <div class="hero-visual fade-in">
+          <div class="drone-card">
+            <div class="drone-art">
+              <svg viewBox="0 0 800 640" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="rotorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#10b981" />
+                    <stop offset="100%" stop-color="#059669" />
+                  </linearGradient>
+                  <linearGradient id="plateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffe7c4" />
+                    <stop offset="100%" stop-color="#f7f1e5" />
+                  </linearGradient>
+                  <linearGradient id="droneBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1f2435" />
+                    <stop offset="100%" stop-color="#0c1120" />
+                  </linearGradient>
+                </defs>
+                <rect x="84" y="280" width="620" height="240" rx="120" fill="rgba(255,255,255,.03)" />
+                <circle cx="400" cy="334" r="120" fill="rgba(16,185,129,.05)" />
+                <g transform="translate(125 130)">
+                  <rect x="3" y="144" width="560" height="86" rx="44" fill="url(#droneBody)" stroke="rgba(255,255,255,.12)" stroke-width="2" />
+                  <path d="M80 144c30-42 75-70 125-78" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4" stroke-linecap="round" />
+                  <path d="M560 144c-30-42-75-70-125-78" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4" stroke-linecap="round" />
+                  <g class="rotor" transform="translate(88 38)">
+                    <circle cx="0" cy="0" r="22" fill="url(#rotorGrad)" opacity=".95" />
+                    <path d="M-90 0h180" stroke="rgba(255,255,255,.78)" stroke-width="14" stroke-linecap="round" />
+                    <path d="M0-90v180" stroke="rgba(255,255,255,.78)" stroke-width="14" stroke-linecap="round" />
+                  </g>
+                  <g class="rotor" transform="translate(520 38)">
+                    <circle cx="0" cy="0" r="22" fill="url(#rotorGrad)" opacity=".95" />
+                    <path d="M-90 0h180" stroke="rgba(255,255,255,.78)" stroke-width="14" stroke-linecap="round" />
+                    <path d="M0-90v180" stroke="rgba(255,255,255,.78)" stroke-width="14" stroke-linecap="round" />
+                  </g>
+                  <g transform="translate(110 210)">
+                    <circle cx="0" cy="0" r="16" fill="rgba(255,255,255,.9)" />
+                    <path d="M0-38v76" stroke="rgba(255,255,255,.25)" stroke-width="8" stroke-linecap="round" />
+                  </g>
+                  <g transform="translate(510 210)">
+                    <circle cx="0" cy="0" r="16" fill="rgba(255,255,255,.9)" />
+                    <path d="M0-38v76" stroke="rgba(255,255,255,.25)" stroke-width="8" stroke-linecap="round" />
+                  </g>
+                  <g transform="translate(275 112)">
+                    <ellipse cx="0" cy="0" rx="188" ry="104" fill="rgba(255,255,255,.04)" />
+                    <rect x="-130" y="-68" width="260" height="136" rx="68" fill="#111723" stroke="rgba(255,255,255,.14)" stroke-width="2" />
+                  </g>
+                  <g transform="translate(230 48)">
+                    <path d="M80 0c-35-27-103-14-123 0" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7" stroke-linecap="round" />
+                    <circle cx="-98" cy="8" r="15" fill="rgba(16,185,129,.55)" />
+                    <circle cx="102" cy="10" r="15" fill="rgba(255,122,0,.55)" />
+                  </g>
+                  <g transform="translate(280 200)">
+                    <ellipse cx="0" cy="0" rx="108" ry="38" fill="url(#plateGrad)" />
+                    <g fill="#f3f4f6" opacity=".98">
+                      <ellipse cx="-30" cy="-8" rx="30" ry="20" />
+                      <ellipse cx="12" cy="2" rx="32" ry="22" />
+                      <ellipse cx="56" cy="-10" rx="24" ry="18" />
+                    </g>
+                    <g fill="rgba(255,255,255,.45)">
+                      <path d="M-30 -24c2-12 16-18 30-14" stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none" />
+                      <path d="M12 -20c2-12 18-18 30-14" stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none" />
+                    </g>
+                  </g>
+                  <g transform="translate(190 220)">
+                    <path d="M0 0c22-52 100-68 160-58" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6" stroke-linecap="round" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="halo"></div>
+        </div>
+      </section>
+
+      <section class="section fade-in" id="features">
+        <div class="section-headline">
+          <h2>Features Built for Speed, Safety, and Savory Delight.</h2>
+          <p>Each delivery is a precision flight with thermal steam control, collision-safe docking, and batter that defies gravity with cloud-like texture.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M12 34v-8a8 8 0 018-8h8a8 8 0 018 8v8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M16 24h16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M19 14c0-4 6-6 10-6s10 2 10 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="feature-title">AeroSteam Chambers</h3>
+            <p class="feature-copy">Freshly steamed mid-flight in pressurized induction pods for an ultra-soft idli texture every single delivery.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M12 36h24M12 12h24" stroke="currentColor" stroke-linecap="round" stroke-width="3" />
+                <path d="M20 12v24" stroke="currentColor" stroke-linecap="round" stroke-width="3" />
+                <path d="M28 12v24" stroke="currentColor" stroke-linecap="round" stroke-width="3" />
+                <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="3" />
+              </svg>
+            </div>
+            <h3 class="feature-title">LiDAR Balcony Docking</h3>
+            <p class="feature-copy">Autonomously avoids power lines and obstacles while locking onto your balcony for safe, precise delivery.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M12 32c0-12 8-20 16-20s16 8 16 20" stroke="currentColor" stroke-linecap="round" stroke-width="3" />
+                <path d="M12 32h24" stroke="currentColor" stroke-linecap="round" stroke-width="3" />
+                <path d="M20 40h8" stroke="currentColor" stroke-linecap="round" stroke-width="3" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Zero-Density Batter</h3>
+            <p class="feature-copy">Smart-fermented batter that creates a fluffy, melt-in-your-mouth idli with every dispatch.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section fade-in" id="simulator" style="padding-top: 52px; padding-bottom: 52px;">
+        <div class="section-headline">
+          <h2>WindIdli Flight Dispatcher</h2>
+          <p>Tweak your idli count, flavor profile, and let the drone bring your order to life within the simulator.</p>
+        </div>
+        <div class="simulator-layout">
+          <div class="simulator-card simulator-panel">
+            <div>
+              <h3>Choose Your Mission</h3>
+              <div class="simulator-option">
+                <label class="option-label">Idli Count</label>
+                <select id="idli-type" class="option-value" style="background: transparent; border: none; color: var(--text); font-size: 1rem; outline: none;">
+                  <option value="Classic 2-piece">Classic 2-piece</option>
+                  <option value="Mini 14-piece">Mini 14-piece</option>
+                  <option value="Podi Idli">Podi Idli</option>
+                </select>
+              </div>
+            </div>
+            <div class="slider-group">
+              <label for="spice-level">Spice Level <span id="spice-value" style="color: var(--text);">5</span></label>
+              <input type="range" id="spice-level" min="1" max="10" value="5">
+            </div>
+            <div class="slider-group">
+              <label for="chutney-level">Chutney Ratio <span id="chutney-value" style="color: var(--text);">50%</span></label>
+              <input type="range" id="chutney-level" min="0" max="100" value="50">
+            </div>
+            <div class="dispatch-panel">
+              <p>Ready the launch sequence and dispatch the drone to your balcony. Monitor the flight path and telemetry logs in real time.</p>
+              <button id="dispatch-btn" type="button">Dispatch Drone</button>
+            </div>
+          </div>
+
+          <div class="simulator-card">
+            <div class="monitor">
+              <div class="monitor-screen">
+                <div class="radar-grid"></div>
+                <div class="birdseye" id="flight-screen">
+                  <svg viewBox="0 0 500 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="radarPulse" cx="50%" cy="50%" r="60%">
+                        <stop offset="0%" stop-color="#10b981" stop-opacity=".35" />
+                        <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <rect x="0" y="0" width="500" height="360" rx="28" fill="transparent" />
+                    <circle cx="250" cy="250" r="96" fill="rgba(16,185,129,.08)" />
+                    <circle cx="250" cy="250" r="70" fill="rgba(16,185,129,.05)" />
+                    <circle cx="250" cy="250" r="42" fill="rgba(255,122,0,.08)" />
+                    <g id="drone-path">
+                      <path d="M70 320 C140 220, 210 180, 250 160" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="3" stroke-dasharray="12 12" />
+                      <path d="M250 160 C300 152, 360 180, 430 120" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3" stroke-dasharray="10 10" />
+                    </g>
+                    <circle id="drone-dot" cx="70" cy="320" r="10" fill="url(#radarPulse)" opacity=".95" />
+                    <circle cx="70" cy="320" r="4" fill="#fff" />
+                    <circle cx="430" cy="120" r="20" fill="#0f172a" opacity=".85" />
+                    <path d="M420 120 h20 v24 h-20 z" fill="#10b981" />
+                    <circle cx="430" cy="120" r="7" fill="#10b981" />
+                  </svg>
+                </div>
+                <div class="log-panel" id="log-panel">
+                  <div class="log-entry">⏳ System ready. Select your idli mission.</div>
+                  <div class="log-entry">🛰️ Waiting for dispatch.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section fade-in" id="pricing">
+        <div class="section-headline">
+          <h2>Plans for Every Craving.</h2>
+          <p>Choose between flexible on-demand deliveries or a weekly subscription built for true idli devotees.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div class="plan-label">Pay as you Fly</div>
+            <h3 class="plan-title">Chutney Cadet</h3>
+            <p class="plan-price">$7<span style="font-size:1rem;color:var(--muted);">/delivery</span></p>
+            <p class="plan-copy">Perfect for occasional cravings. Includes 2 idlis, 2 chutneys, and standard drone delivery.</p>
+            <ul class="plan-benefits">
+              <li>2 freshly steamed idlis</li>
+              <li>Standard balcony docking</li>
+              <li>On-demand dispatch</li>
+            </ul>
+            <button type="button">Order Now</button>
+          </article>
+          <article class="pricing-card">
+            <div class="plan-label">Subscription</div>
+            <h3 class="plan-title">Sambar Supreme</h3>
+            <p class="plan-price">$29<span style="font-size:1rem;color:var(--muted);">/week</span></p>
+            <p class="plan-copy">For true connoisseurs. Includes 6 idlis per delivery, unlimited sambar, priority dispatch, and zero delivery fee.</p>
+            <ul class="plan-benefits">
+              <li>6 premium idlis each delivery</li>
+              <li>Unlimited sambar refills</li>
+              <li>Priority drone routing</li>
+              <li>Zero delivery fee</li>
+            </ul>
+            <button type="button">Subscribe</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer fade-in">
+      <div>© 2026 WindIdli. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#top">Top</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="social-buttons">
+        <a class="social-button" href="#" aria-label="Github">G</a>
+        <a class="social-button" href="#" aria-label="Twitter">T</a>
+        <a class="social-button" href="#" aria-label="Instagram">I</a>
+      </div>
+    </footer>
+
+    <button class="fab" aria-label="Launch simulator" onclick="document.getElementById('simulator').scrollIntoView({ behavior: 'smooth' })">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 12h16" stroke-linecap="round" />
+        <path d="M10 6l6 6-6 6" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const spiceInput = document.getElementById('spice-level');
+    const chutneyInput = document.getElementById('chutney-level');
+    const spiceValue = document.getElementById('spice-value');
+    const chutneyValue = document.getElementById('chutney-value');
+    const dispatchBtn = document.getElementById('dispatch-btn');
+    const logPanel = document.getElementById('log-panel');
+    const flightScreen = document.getElementById('flight-screen');
+    const navbar = document.getElementById('navbar');
+    const links = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section');
+
+    spiceInput.addEventListener('input', () => {
+      spiceValue.textContent = spiceInput.value;
+    });
+
+    chutneyInput.addEventListener('input', () => {
+      chutneyValue.textContent = chutneyInput.value + '%';
+    });
+
+    function addLog(message) {
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.textContent = message;
+      logPanel.appendChild(entry);
+      logPanel.scrollTop = logPanel.scrollHeight;
+    }
+
+    function animateFlight() {
+      const dot = document.getElementById('drone-dot');
+      if (!dot) return;
+      const path1 = [{ x: 70, y: 320 }, { x: 250, y: 160 }, { x: 430, y: 120 }];
+      let index = 0;
+      const duration = 2400;
+      const start = performance.now();
+      const ease = t => t < .5 ? 2*t*t : -1 + (4-2*t)*t;
+
+      function step(now) {
+        const elapsed = Math.min((now - start) / duration, 1);
+        const progress = ease(elapsed);
+        let x, y;
+        if (progress < 0.5) {
+          const inner = progress * 2;
+          x = path1[0].x + (path1[1].x - path1[0].x) * inner;
+          y = path1[0].y + (path1[1].y - path1[0].y) * inner;
+        } else {
+          const inner = (progress - 0.5) * 2;
+          x = path1[1].x + (path1[2].x - path1[1].x) * inner;
+          y = path1[1].y + (path1[2].y - path1[1].y) * inner;
+        }
+        dot.setAttribute('cx', x);
+        dot.setAttribute('cy', y);
+        if (elapsed < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    dispatchBtn.addEventListener('click', () => {
+      dispatchBtn.disabled = true;
+      dispatchBtn.textContent = 'Launching...';
+      const mission = document.getElementById('idli-type').value;
+      addLog(`🚀 Launching ${mission} mission.`);
+      addLog(`🌡️ Spice level set to ${spiceInput.value} / 10.`);
+      addLog(`🥥 Chutney ratio adjusted to ${chutneyInput.value}%.`);
+
+      setTimeout(() => {
+        addLog('📡 Drone acquired balcony coordinates and cleared the airspace.');
+        animateFlight();
+      }, 700);
+
+      setTimeout(() => addLog('✨ Drone has crossed the fog zone and is steaming toward your window.'), 1600);
+      setTimeout(() => addLog('✅ Docking complete. Enjoy your WindIdli delivery!'), 2800);
+      setTimeout(() => {
+        dispatchBtn.disabled = false;
+        dispatchBtn.textContent = 'Dispatch Drone';
+      }, 3000);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    window.addEventListener('scroll', () => {
+      window.scrollY > 40 ? navbar.classList.add('shrink') : navbar.classList.remove('shrink');
+    });
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const id = entry.target.id;
+        const link = document.querySelector(`.nav-links a[href='#${id}']`);
+        if (!link) return;
+        if (entry.isIntersecting) {
+          links.forEach(item => item.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    }, { threshold: 0.45 });
+
+    sections.forEach(section => sectionObserver.observe(section));
+  </script>
+</body>
+</html>
